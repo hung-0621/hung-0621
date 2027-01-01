@@ -36,8 +36,7 @@ jobs:
           node << 'EOF'
           const { chromium } = require('playwright');
           const fs = require('fs');
-          const os = require('os');
-          const path = require('path');
+          const http = require('http');
 
           (async () => {
             const badgeUrl = process.env.THM_BADGE_URL;
@@ -69,8 +68,13 @@ jobs:
           </body>
           </html>`;
 
-            const tmpHtml = path.join(os.tmpdir(), 'thm-badge.html');
-            fs.writeFileSync(tmpHtml, html, 'utf8');
+            const server = http.createServer((req, res) => {
+              res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+              res.end(html);
+            });
+
+            await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+            const { port } = server.address();
 
             const browser = await chromium.launch({ headless: true });
             try {
@@ -84,9 +88,17 @@ jobs:
 
               page.on('console', (msg) => console.log('[browser console]', msg.type(), msg.text()));
               page.on('pageerror', (err) => console.error('[browser pageerror]', err));
+              page.on('response', (res) => {
+                if (res.url().includes('tryhackme')) {
+                  console.log('[response]', res.status(), res.url());
+                }
+              });
+              page.on('requestfailed', (req) => {
+                console.error('[requestfailed]', req.url(), req.failure()?.errorText);
+              });
 
-              await page.goto(`file://${tmpHtml}`, { waitUntil: 'networkidle', timeout: 30000 });
-              await page.waitForTimeout(2000);
+              await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle', timeout: 30000 });
+              await page.waitForTimeout(3000);
 
               const iframeCount = await page.locator('iframe').count();
               if (iframeCount > 0) {
@@ -108,6 +120,8 @@ jobs:
               } else {
                 const fallback = page.locator('body > :not(#badge-wrapper):not(script)').first();
                 if ((await fallback.count()) === 0) {
+                  const bodyHtml = await page.evaluate(() => document.body.innerHTML);
+                  console.log('[debug body HTML]', bodyHtml);
                   throw new Error('Badge script did not render any visible element');
                 }
                 await fallback.screenshot({
@@ -119,7 +133,7 @@ jobs:
               console.log('Saved ./assets/tryhackme-badge.png');
             } finally {
               await browser.close();
-              if (fs.existsSync(tmpHtml)) fs.unlinkSync(tmpHtml);
+              server.close();
             }
           })();
           EOF
