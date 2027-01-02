@@ -1,20 +1,19 @@
-<div align="center">
+<div>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/Title_dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="assets/Title_light.png" />
     <img src="assets/Title_light.png" alt="Hung" width="420" />
   </picture>
-
-  <p>
-    🌱 I’m currently learning Cyber Security &amp; Web Programming<br />
-    🐱 I like small animals
-  </p>
+  <ul>
+    <li>🌱 I’m currently learning Cyber Security &amp; Web Programming</li>
+    <li>🐱 I like small animals</li>
+  </ul>
 </div>
 
 ---
 
 <h3>Practice</h3>
-<div align="left">
+<div>
   <p>
     <a href="https://www.codewars.com/users/hung_06.21">
       <picture>
@@ -37,7 +36,7 @@
 ---
 
 <h3>GitHub Stats</h3>
-<div align="left">
+<div>
   <p>
     <a href="https://github.com/hung-0621">
       <picture>
