@@ -13,8 +13,8 @@
 
 ---
 
-<div align="center">
-  <h3>Practice</h3>
+<h3>Practice</h3>
+<div align="left">
   <p>
     <a href="https://www.codewars.com/users/hung_06.21">
       <picture>
@@ -36,8 +36,8 @@
 
 ---
 
-<div align="center">
-  <h3>GitHub Stats</h3>
+<h3>GitHub Stats</h3>
+<div align="left">
   <p>
     <a href="https://github.com/hung-0621">
       <picture>
@@ -56,6 +56,10 @@
     </a>
   </p>
   <p>
-    <img src="./profile-3d-contrib/profile-green-animate.svg" alt="3D Contribution Graph" width="740" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-night-green.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/profile-green-animate.svg" />
+      <img src="./assets/profile-green-animate.svg" alt="3D Contribution Graph" width="662" />
+    </picture>
   </p>
 </div>
